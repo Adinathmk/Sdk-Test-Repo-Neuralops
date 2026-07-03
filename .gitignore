@@ -32,3 +32,5 @@ htmlcov/
 
 # Project specific
 out.txt
+*.db
+

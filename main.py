@@ -13,6 +13,8 @@ from app.api.payments import router as payments_router
 from app.api.inventory import router as inventory_router
 from app.api.shipping import router as shipping_router
 from app.api.admin import router as admin_router
+from app.core.database import Base, engine
+from app.models import db_models
 
 
 
@@ -41,6 +43,8 @@ app.include_router(admin_router)
 @app.on_event("startup")
 async def startup_event():
     logger.info("Starting up the standard FastAPI service...")
+    logger.info("Creating database tables if they do not exist...")
+    Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def root():
