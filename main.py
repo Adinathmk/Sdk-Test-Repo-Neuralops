@@ -9,6 +9,13 @@ from fastapi import FastAPI
 import logging
 from app.core.config import setup_logging
 from app.api.orders import router as orders_router
+from app.api.payments import router as payments_router
+from app.api.inventory import router as inventory_router
+from app.api.shipping import router as shipping_router
+from app.api.admin import router as admin_router
+
+
+
 
 # 1. Initialize standard logging FIRST so basicConfig runs successfully
 setup_logging()
@@ -26,6 +33,10 @@ app = FastAPI(title="E-commerce Orders API", description="Testbed for observabil
 
 # Include routers
 app.include_router(orders_router)
+app.include_router(payments_router)
+app.include_router(inventory_router)
+app.include_router(shipping_router)
+app.include_router(admin_router)
 
 @app.on_event("startup")
 async def startup_event():
