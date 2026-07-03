@@ -71,7 +71,12 @@ def transfer_stock_between_products(db: Session, from_id: str, to_id: str, quant
     if from_product is None:
         raise ValueError(f"Source product {from_id} not found")
 
+    to_product = db.query(Product).filter(Product.id == to_id).first()
+    if to_product is None:
+        raise ValueError(f"Destination product {to_id} not found")
+
     from_product.stock_quantity -= quantity
+    to_product.stock_quantity += quantity
 
    
     order = Order(
