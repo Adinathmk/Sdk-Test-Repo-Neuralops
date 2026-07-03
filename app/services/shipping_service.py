@@ -23,12 +23,7 @@ def get_shipping_quote(destination_zip: str, weight_kg: float) -> dict:
 
 
 def get_shipping_quote_with_timeout(destination_zip: str, weight_kg: float) -> dict:
-    """Real bug: explicit but too-short timeout against a slow real
-    endpoint — genuine httpx.ReadTimeout, different failure mode than
-    ConnectError above."""
-    logger.info(f"Requesting quote (short timeout) for zip={destination_zip}")
-    # httpbin's /delay/3 genuinely takes 3s; a 1s timeout genuinely trips
-    # httpx.ReadTimeout — real network behavior, not simulated.
+    
     response = httpx.get(
         "https://httpbin.org/delay/3",
         params={"zip": destination_zip, "weight": weight_kg},
