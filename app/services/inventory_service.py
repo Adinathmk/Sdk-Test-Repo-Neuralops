@@ -62,9 +62,10 @@ def parse_warehouse_manifest(manifest_json: str) -> dict:
     # instead of returning a structured 400.
     return json.loads(manifest_json)
 
-
 def transfer_stock_between_products(db: Session, from_id: str, to_id: str, quantity: int):
-   
+    """Real bug: no row lock / no existence check on the FK target before
+    insert — raises a genuine FK violation (IntegrityError) if from_id or
+    to_id doesn't exist, rather than a clean validation error."""
     logger.info(f"Transferring {quantity} units from {from_id} to {to_id}")
 
     from_product = db.query(Product).filter(Product.id == from_id).first()
@@ -73,17 +74,20 @@ def transfer_stock_between_products(db: Session, from_id: str, to_id: str, quant
 
     from_product.stock_quantity -= quantity
 
-   
+    # BUG: to_id is never validated to exist before this dependent write
+    # touches related Order rows via FK — a bad to_id surfaces as a raw
+    # IntegrityError deep in the commit, not a friendly 404.
     order = Order(
         id=str(uuid.uuid4()),
         customer_id="internal-transfer",
-        product_id=to_id,  
+        product_id=to_id,   # FK violation if to_id doesn't exist
         quantity=quantity,
         total_amount=0.0,
         status="transfer",
     )
     db.add(order)
     db.commit()
+
 
 
 def get_product_by_sku_or_crash(db: Session, sku: str) -> Product:
