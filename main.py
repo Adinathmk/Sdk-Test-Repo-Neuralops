@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 # 2. Initialize NeuralOps SECOND so it doesn't block basicConfig
 neuralops.init(
     api_key=os.environ.get("NEURALOPS_API_KEY", "test-api-key"),
-    ingest_url="http://localhost:8080/api/v1/ingest/logs", 
+    ingest_url="http://localhost:80/api/v1/ingest/logs", 
     service_name="fastapi-testbed",
     environment="development",
 )
