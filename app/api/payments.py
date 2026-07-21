@@ -6,7 +6,7 @@ router = APIRouter(prefix="/payments", tags=["Payments"])
 logger = logging.getLogger(__name__)
 
 @router.post("/refund")
-def refund(order_amount: float, refund_percentage: str):  # str is intentional — triggers TypeError bug
+def refund(order_amount: float, refund_percentage: int):  # str is intentional — triggers TypeError bug
     return {"refund_amount": payment_service.refund_order(order_amount, refund_percentage)}
 
 @router.post("/validate-cart")
