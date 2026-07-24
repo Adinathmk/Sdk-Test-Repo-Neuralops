@@ -72,6 +72,11 @@ def transfer_stock_between_products(db: Session, from_id: str, to_id: str, quant
     if from_product is None:
         raise ValueError(f"Source product {from_id} not found")
 
+    # Add validation for to_product to prevent FK violation
+    to_product = db.query(Product).filter(Product.id == to_id).first()
+    if to_product is None:
+        raise ValueError(f"Target product {to_id} not found")
+
     from_product.stock_quantity -= quantity
 
     # BUG: to_id is never validated to exist before this dependent write
