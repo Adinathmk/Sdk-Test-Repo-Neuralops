@@ -43,11 +43,11 @@ def simulate_duplicate_key():
 def simulate_deadlock():
     """Synthetic trigger for Deadlock."""
     logger.info("Simulating database deadlock")
-    raise OperationalError(
-        statement="UPDATE accounts SET balance = balance - 100 WHERE id = 1",
-        params={},
-        orig=Exception("Deadlock found when trying to get lock; try restarting transaction")
-    )
+    # raise OperationalError(
+    #     statement="UPDATE accounts SET balance = balance - 100 WHERE id = 1",
+    #     params={},
+    #     orig=Exception("Deadlock found when trying to get lock; try restarting transaction")
+    # )
 
 
 @router.post("/simulate-operational-error")
