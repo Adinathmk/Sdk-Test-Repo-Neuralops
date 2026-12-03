@@ -23,6 +23,9 @@ def get_order(order_id: str):
     
     order = order_service.fetch_order(order_id)
     
+    if order is None:
+        raise HTTPException(status_code=404, detail=f"Order with ID {order_id} not found")
+
     # This will crash with AttributeError because order is None
     logger.info("Order retrieved, mapping to response...")
     response = OrderResponse(
